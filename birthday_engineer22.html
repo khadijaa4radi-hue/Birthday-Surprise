@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مهمة المهندس — المستوى ٢٢</title>
+<title>مهام الباشمهندس — المستوى ٢٢</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 :root{--gold:#d9bd87;--cream:#f3e8d3;--muted:#b9ad9b;--panel:#211e19}
@@ -13,24 +13,23 @@
 </style></head>
 <body><main class="wrap" id="app" aria-live="polite">
 <div class="eyebrow">SPECIAL BIRTHDAY MISSION</div><div class="ornament">✦ ✧ ✦</div>
-<h1>مهمة المهندس<br>في عامه الـ٢٢</h1>
-<p class="copy">وصلتك مهمة سرّية بمناسبة يومك المميز...<br>جاهز تكتشف المفاجأة؟</p>
+<h1>مهمة افضل مهندس<br>في عامه الـ٢٢</h1>
+<p class="copy">بعطيك مهمة خاصة مخصوصة لك بمناسبة البيرثداي...<br>خذ نفس واستعد هههههههههههه</p>
 <button class="btn" onclick="start()">ابدأ المغامرة ✨</button>
-<div class="hint">مصممة خصيصًا لبطل اليوم</div>
+<div class="hint">مصممة خصيصًا من افضل شخص للي نور الدنيا بهذا اليوم</div>
 </main>
 <script>
 const app=document.getElementById('app');let level=0;
 const stages=[
- {tag:'MISSION 01 · اختبار سريع',title:'يا مهندس، نبدأ بسؤال بسيط!',q:'إذا واجهتك مشكلة في مشروع، وش أول خطوة؟',a:['أرتّب أفكاري وأخطط 📐','أضغط كل الأزرار وأتمنى 😂','أطلب قهوة وأفكر ☕'],good:0,ok:'إجابة مهندس فاهم! التخطيط نصف الإنجاز.'},
- {tag:'MISSION 02 · تحدّي الدقة',title:'اختبار التركيز 🧠',q:'وش الشيء اللي ما ينفع يختفي من يوم المهندس؟',a:['المسطرة 📏','الإجازة 😎','القهوة ☕'],good:2,ok:'واضح إنك تعرف أساسيات الهندسة والحياة!'},
- {tag:'MISSION 03 · آخر خطوة',title:'باقي خطوة على الهدية!',q:'جاهز تستلم لقب بطل اليوم؟',a:['جاهز وبقوة 🏆','أكيد، وين الهدية؟ 🎁','تم اعتماد الطلب 😂'],good:0,ok:'تم اجتياز جميع الاختبارات بنجاح!'}
+{tag:'MISSION 01 · اختبار سريع',title:'البدايات دايم سهلة وعشاني طيبة بعطيك شي سهل!',q:'شي ما تقدر تعيش بدونه ؟',a:[' كوين التخصصات والعالم كله','السيد علي😂','الاكل والماي'],good:0,ok:'إجابة صحييييييححححة '},
+{tag:'MISSION 02 · باقي باقي ما خلصنا',title:' نعلي اللفل شوي',q:'وش تقييم سنة ال21؟',a:['خياللية بس فيها شوية اشياء مو زينة ','رائعة والقادم اروع 😎','جميلة جدًا والقادم اجمل '],good:2,ok:'ياخي يا سلام عليككك!'},
+{tag:'MISSION 03 · اخخخخ ما احب النهايات ',title:'هانت هانت اعتذر لو طفشتك!',q:'اكثر دعوة ما تحبها',a:['🏆الله يهديك وتعقل',الله يزوجك' ','الله يوفقك'],good:0,ok:'شططور تم حل جميع الاختبارات بنجاح!'}
 ];
 function shell(content){app.innerHTML=`<div class="eyebrow">${stages[Math.min(level,2)].tag}</div><div class="ornament">✦ ✧ ✦</div>${content}<div class="progress"><div class="bar" style="width:${(level/3)*100}%"></div></div><div class="hint">LEVEL ${level+1} / 3</div>`}
 function start(){level=0;showStage()}
 function showStage(){let s=stages[level];shell(`<h2>${s.title}</h2><p class="copy">${s.q}</p><div class="answers">${s.a.map((x,i)=>`<button class="btn alt" onclick="answer(${i})">${x}</button>`).join('')}</div>`)}
-function answer(i){let s=stages[level];let msg=i===s.good?s.ok:'محاولة جميلة! بس المهندس عنده أكثر من حل 😄';shell(`<h1 style="font-size:32px">${i===s.good?'أحسنت! ✨':'ولا يهمك! 😄'}</h1><p class="copy">${msg}</p><button class="btn" onclick="next()">${level===2?'استلام الهدية 🎁':'التالي ←'}</button>`)}
-function next(){if(level<2){level++;showStage()}else{gift()}}
-function gift(){app.innerHTML=`<div class="eyebrow">MISSION COMPLETED</div><div class="ornament">✦ ✧ ✦</div><h1>تستاهل المفاجأة يا مهندس!</h1><p class="copy">كل الاختبارات اجتزتها... اضغط على الهدية وافتحها 🎁</p><div class="gift" onclick="finalMessage()">🎁</div><div class="hint">اضغط على الصندوق</div>`}
-function finalMessage(){app.innerHTML=`<div class="eyebrow">HAPPY 22ND BIRTHDAY</div><div class="ornament">✦ ✧ ✦</div><div style="font-size:54px">🎂</div><h1>كل عام وأنت بخير<br>يا مهندسنا 🤍</h1><p class="copy">عسى عامك الثاني والعشرين يكون مليان نجاح وفرح وإنجازات، وتكون فيه أقرب لكل أحلامك. نتمنى لك أيامًا جميلة تليق فيك، وخطوات موفقة في كل طريق تختاره، ومشاريع تنتهي دائمًا بأحلى النتائج... حتى لو أخذت منك كم فنجان قهوة زيادة! ☕😂<br><br>عيد ميلاد سعيد، وعقبال أعوام كثيرة كلها سعادة ونجاح.</p><div class="ornament">🥳 ✨ 🎁</div><button class="btn alt" onclick="location.reload()">العب مرة ثانية</button>`;confetti()}
+function answer(i){let s=stages[level];let msg=i===s.good?s.ok:'عيييييييب علييييك!!!!!';shell(`<h1 style="font-size:32px">${i===s.good?'ياخي كفوووو! ':'ماش ما توقعتها منك! '}</h1><p class="copy">${msg}</p><button class="btn" onclick="next()">${level===2?'الهدية 🎁':'اللي بعدو ←'}</button>`)}function next(){if(level<2){level++;showStage()}else{gift()}}
+function gift(){app.innerHTML=`<div class="eyebrow">MISSION COMPLETED</div><div class="ornament">✦ ✧ ✦</div><h1>انا كريمة وانت تستاهل!</h1><p class="copy">احس اني طولتها بس اضغط عليها 🎁</p><div class="gift" onclick="finalMessage()">🎁</div><div class="hint">Click to open</div>`}
+function finalMessage(){app.innerHTML=`<div class="eyebrow">HAPPY 22ND BIRTHDAY TO THE BESSSST ENGINEER IN THE WORLD</div><div class="ornament">✦ ✧ ✦</div><div style="font-size:54px">🎂</div><h1>كل عام وأنت بخير<br>يا مهندسنا 🤍</h1><p class="copy">يارب سنة اثنين وعشرين تكون مليانه نجاح وفرح وإنجازات، وتحقيق احلام. اتمنى لك ايام جميلة نفسي، ويارب اللي جاي افضل من اللي فات، ويارب سنة بدون ندم وتكون كلها اشياء رائعة... اسف يعني بس التعبير من قلبي بس طلع ماش  ! ☕😂<br><br>يوم ميلاد سعيد لك وإن شاء الله كل ايامك خير وسعادة.</p><div class="ornament">🥳 ✨ 🎁</div><button class="btn alt" onclick="location.reload()">العب مرة ثانية</button>`;confetti()}
 function confetti(){const chars=['✦','✧','🎉','✨','•'];for(let i=0;i<35;i++){let e=document.createElement('span');e.className='spark';e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*4)+'s';e.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),7500)}}
 </script></body></html>
